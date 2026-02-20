@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRESSURE Add-On [Update 2.0] — MINECRAFT STYLE</title>
+    <!-- Minecraft Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        :root {
+            --mc-dark: #1a1a1a;
+            --mc-darker: #0a0a0a;
+            --mc-stone: #7c7c7c;
+            --mc-stone-dark: #5a5a5a;
+            --mc-stone-light: #9b9b9b;
+            --mc-grass: #3d8c40;
+            --mc-red: #b02e26;
+            --mc-gold: #faa81a;
+            --mc-blue: #3c44a9;
+            --mc-text: #e0e0e0;
+            --mc-text-dark: #a0a0a0;
+        }
+
+        /* ===== МЕСТО №1: ФОН САЙТА ===== */
+        /* ВСТАВЬТЕ ССЫЛКУ НА ВАШУ КАРТИНКУ ФОНА ВНУТРИ url() НИЖЕ */
+        body {
+            background-color: var(--mc-darker);
+            font-family: 'Courier New', monospace;
+            color: var(--mc-text);
+            line-height: 1.5;
+            /* >>>>>>> ВСТАВЬТЕ СВОЮ КАРТИНКУ ФОНА СЮДА <<<<<<< */
+            background-image: url('https://i.imgur.com/your-background-image.jpg');
+            /* ЗАМЕНИТЕ ССЫЛКУ ВЫШЕ НА СВОЮ */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.7);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 20px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background-color: #2d2d2d;
+            border: 4px solid #4a4a4a;
+            box-shadow: inset -2px -2px 0 #1a1a1a, inset 2px 2px 0 #6b6b6b;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: #3d3d3d;
+            border: 4px solid #5a5a5a;
+            box-shadow: inset -2px -2px 0 #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .logo-text {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            color: #faa81a;
+            text-shadow: 3px 3px 0 #4a4a4a;
+        }
+        .logo-text span {
+            color: #b02e26;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 8px 12px;
+            background: #3d3d3d;
+            border: 4px solid #5a5a5a;
+            box-shadow: inset -2px -2px 0 #1a1a1a, inset 2px 2px 0 #6b6b6b;
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+        .nav-links a:hover {
+            background: #4a4a4a;
+            border-color: #faa81a;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .preview-section {
+            background: #3d3d3d;
+            border: 4px solid #5a5a5a;
+            box-shadow: inset -2px -2px 0 #1a1a1a, inset 2px 2px 0 #6b6b6b;
+        }
+
+        .preview-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #2d2d2d;
+            border-bottom: 4px solid #5a5a5a;
+            overflow: hidden;
+        }
+        .preview-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .preview-content {
+            padding: 30px;
+        }
+
+        .preview-content h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 28px;
+            color: #faa81a;
+            text-shadow: 4px 4px 0 #4a4a4a;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .preview-content h1 span {
+            color: #b02e26;
+        }
+
+        .preview-description {
+            font-size: 16px;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+            background: #2d2d2d;
+            padding: 15px;
+            border: 4px solid #4a4a4a;
+            box-shadow: inset -2px -2px 0 #1a1a1a;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-top: 4px solid #5a5a5a;
+            border-bottom: 4px solid #5a5a5a;
+            margin: 25px 0;
+        }
+        
+        .author-avatar {
+            width: 64px;
+            height: 64px;
+            background: #2d2d2d;
+            border: 4px solid #5a5a5a;
+            box-shadow: inset -2px -2px 0 #1a1a1a;
+            overflow: hidden;
+        }
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .author-details h4 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            color: #faa81a;
+            margin-bottom: 8px;
+        }
+        .author-details p {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            padding: 15px 30px;
+            border: none;
+            border-top: 4px solid #9b9b9b;
+            border-left: 4px solid #9b9b9b;
+            border-bottom: 4px solid #2d2d2d;
+            border-right: 4px solid #2d2d2d;
+            background: #6b6b6b;
+            color: white;
+            cursor: pointer;
+            transition: all 0.1s;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #7b7b7b;
+            border-top: 4px solid #b9b9b9;
+            border-left: 4px solid #b9b9b9;
+        }
+        .btn:active {
+            border-bottom: 4px solid #9b9b9b;
+            border-right: 4px solid #9b9b9b;
+            border-top: 4px solid #2d2d2d;
+            border-left: 4px solid #2d2d2d;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .stats-card {
+            background: #3d3d3d;
+            border: 4px solid #5a5a5a;
+            box-shadow: inset -2px -2px 0 #1a1a1a, inset 2px 2px 0 #6b6b6b;
+            padding: 25px;
+        }
+
+        .stats-card h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            color: #faa81a;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #5a5a5a;
+            padding-bottom: 10px;
+        }
+
+        .stat-item {
+            margin-bottom: 20px;
+        }
+        .stat-label {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            color: #a0a0a0;
+            margin-bottom: 8px;
+        }
+        .stat-number {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 36px;
+            color: #faa81a;
+            text-shadow: 3px 3px 0 #4a4a4a;
+            line-height: 1;
+        }
+        .stat-number span {
+            font-size: 16px;
+            color: #a0a0a0;
+            text-shadow: 2px 2px 0 #2d2d2d;
+        }
+
+        .links-card {
+            background: #3d3d3d;
+            border: 4px solid #5a5a5a;
+            box-shadow: inset -2px -2px 0 #1a1a1a, inset 2px 2px 0 #6b6b6b;
+            padding: 25px;
+        }
+
+        .links-card h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            color: #faa81a;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #5a5a5a;
+            padding-bottom: 10px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 4px solid #5a5a5a;
+            text-decoration: none;
+            color: #e0e0e0;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+        .link-item:last-child {
+            border-bottom: none;
+        }
+        .link-item:hover {
+            color: #faa81a;
+            padding-left: 10px;
+        }
+
+        .entities-section {
+            margin-top: 40px;
+        }
+
+        .section-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 20px;
+            color: #faa81a;
+            text-shadow: 3px 3px 0 #4a4a4a;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #5a5a5a;
+            padding-bottom: 10px;
+        }
+
+        .entities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .entity-card {
+            background: #3d3d3d;
+            border: 4px solid #5a5a5a;
+            box-shadow: inset -2px -2px 0 #1a1a1a, inset 2px 2px 0 #6b6b6b;
+            padding: 20px;
+            transition: all 0.1s;
+        }
+        .entity-card:hover {
+            border-color: #faa81a;
+            transform: scale(1.02);
+        }
+
+        .entity-icon {
+            width: 100%;
+            height: 80px;
+            margin-bottom: 15px;
+            background: #2d2d2d;
+            border: 4px solid #4a4a4a;
+            box-shadow: inset -2px -2px 0 #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .entity-icon img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .entity-name {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            color: #faa81a;
+            margin-bottom: 10px;
+        }
+
+        .entity-desc {
+            font-size: 12px;
+            color: #a0a0a0;
+        }
+
+        .credits-section {
+            margin-top: 40px;
+            background: #3d3d3d;
+            border: 4px solid #5a5a5a;
+            box-shadow: inset -2px -2px 0 #1a1a1a, inset 2px 2px 0 #6b6b6b;
+            padding: 30px;
+        }
+
+        .credits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .credit-category h4 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            color: #b02e26;
+            margin-bottom: 15px;
+            border-bottom: 4px solid #5a5a5a;
+            padding-bottom: 5px;
+        }
+
+        .credit-names {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .credit-name {
+            background: #2d2d2d;
+            border: 4px solid #4a4a4a;
+            box-shadow: inset -2px -2px 0 #1a1a1a;
+            padding: 6px 12px;
+            font-size: 12px;
+            color: #e0e0e0;
+        }
+
+        .footer {
+            margin-top: 60px;
+            background: #2d2d2d;
+            border: 4px solid #4a4a4a;
+            box-shadow: inset -2px -2px 0 #1a1a1a, inset 2px 2px 0 #5a5a5a;
+            padding: 25px;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+        }
+        .footer-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            transition: color 0.1s;
+            cursor: pointer;
+        }
+        .footer-links a:hover {
+            color: #faa81a;
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo {
+                justify-content: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .preview-content h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <!-- ===== МЕСТО №2: ИКОНКА САЙТА (ЛОГОТИП) ===== -->
+                <div class="logo-icon">
+                    <!-- >>>>>>> ВСТАВЬТЕ СВОЮ КАРТИНКУ-ИКОНКУ СЮДА <<<<<<< -->
+                    <!-- Пример: <img src="images/logo.png" alt="Logo"> -->
+                    <!-- РАСКОММЕНТИРУЙТЕ СТРОКУ НИЖЕ И ВСТАВЬТЕ СВОЙ ПУТЬ -->
+                    <!-- <img src="images/logo.png" alt="PRESSURE Logo"> -->
+                </div>
+                <div class="logo-text">PRESSURE <span>2.0</span></div>
+            </div>
+            <nav class="nav-links">
+                <a href="#" onclick="scrollToTop()">HOME</a>
+                <a href="#" onclick="scrollToSection('entities')">MONSTERS</a>
+                <a href="#" onclick="downloadAddon()">DOWNLOAD</a>
+                <a href="#" onclick="scrollToSection('credits')">TEAM</a>
+            </nav>
+        </header>
+
+        <!-- Main content -->
+        <div class="content-grid">
+            <!-- Left column -->
+            <div class="preview-section">
+                <!-- ===== МЕСТО №3: ГЛАВНАЯ КАРТИНКА (ПРЕВЬЮ) ===== -->
+                <div class="preview-image">
+                    <!-- >>>>>>> ВСТАВЬТЕ СВОЮ КАРТИНКУ-ПРЕВЬЮ СЮДА <<<<<<< -->
+                    <!-- Пример: <img src="images/preview.jpg" alt="Addon Preview"> -->
+                    <!-- РАСКОММЕНТИРУЙТЕ СТРОКУ НИЖЕ И ВСТАВЬТЕ СВОЙ ПУТЬ -->
+                    <!-- <img src="images/preview.jpg" alt="PRESSURE Add-On Preview"> -->
+                </div>
+                <div class="preview-content">
+                    <h1>PRESSURE <span>ADD-ON</span> [UPDATE 2.0]</h1>
+                    <div class="preview-description">
+                        Improved version of the ROBLOX PRESSURE addon. Now there are more mechanics, interactions, and other things. Based on Roblox Pressure.
+                    </div>
+                    
+                    <div class="author-info">
+                        <!-- ===== МЕСТО №4: АВАТАРКА АВТОРА ===== -->
+                        <div class="author-avatar">
+                            <!-- >>>>>>> ВСТАВЬТЕ КАРТИНКУ-АВАТАРКУ СЮДА <<<<<<< -->
+                            <!-- Пример: <img src="images/author.jpg" alt="Author"> -->
+                            <!-- РАСКОММЕНТИРУЙТЕ СТРОКУ НИЖЕ И ВСТАВЬТЕ СВОЙ ПУТЬ -->
+                            <!-- <img src="images/author.jpg" alt="skopets2008"> -->
+                        </div>
+                        <div class="author-details">
+                            <h4>SKOPETS2008</h4>
+                            <p>Lead Developer • Blue Lights Company</p>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn" onclick="downloadAddon()">DOWNLOAD</button>
+                        <button class="btn" onclick="window.open('https://discord.gg/ttGaXwnRK9', '_blank')">DISCORD</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="stats-card">
+                    <h3>STATISTICS</h3>
+                    <div class="stat-item">
+                        <div class="stat-label">TOTAL DOWNLOADS</div>
+                        <div class="stat-number" id="downloadCount">64.2K <span>↓</span></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">VERSION</div>
+                        <div class="stat-number" style="font-size: 24px;">2.0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">UPDATED</div>
+                        <div class="stat-number" style="font-size: 20px;">10.01.26</div>
+                    </div>
+                </div>
+
+                <div class="links-card">
+                    <h3>LINKS</h3>
+                    <a href="https://discord.gg/ttGaXwnRK9" class="link-item" target="_blank">
+                        <span>▶ DISCORD</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://t.me/cGvJ13Q-wFg0YTMy" class="link-item" target="_blank">
+                        <span>▶ TELEGRAM</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://www.curseforge.com/minecraft-bedrock/addons/roblox-pressure-add-on-update-section-2-0" class="link-item" target="_blank">
+                        <span>▶ CURSEFORGE</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://mcpedl.com/roblox-pressure-add-on-update-section-2-0/" class="link-item" target="_blank">
+                        <span>▶ MCPEDL</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monsters section -->
+        <div id="entities" class="entities-section">
+            <h2 class="section-title">⚔ ENTITIES ⚔</h2>
+            <div class="entities-grid">
+                <!-- ===== МЕСТО №5: ANGLER ===== -->
+                <div class="entity-card">
+                    <div class="entity-icon">
+                        <!-- >>>>>>> ВСТАВЬТЕ КАРТИНКУ ANGLER СЮДА <<<<<<< -->
+                        <!-- Пример: <img src="images/angler.png" alt="Angler"> -->
+                        <!-- РАСКОММЕНТИРУЙТЕ СТРОКУ НИЖЕ И ВСТАВЬТЕ СВОЙ ПУТЬ -->
+                        <!-- <img src="images/angler.png" alt="Angler"> -->
+                    </div>
+                    <div class="entity-name">ANGLERS</div>
+                    <div class="entity-desc">Fast creatures that kill you instantly</div>
+                </div>
+
+                <!-- ===== МЕСТО №6: WALL DWELLER ===== -->
+                <div class="entity-card">
+                    <div class="entity-icon">
+                        <!-- >>>>>>> ВСТАВЬТЕ КАРТИНКУ WALL DWELLER СЮДА <<<<<<< -->
+                        <!-- Пример: <img src="images/wall-dweller.png" alt="Wall Dweller"> -->
+                        <!-- РАСКОММЕНТИРУЙТЕ СТРОКУ НИЖЕ И ВСТАВЬТЕ СВОЙ ПУТЬ -->
+                        <!-- <img src="images/wall-dweller.png" alt="Wall Dweller"> -->
+                    </div>
+                    <div class="entity-name">WALL DWELLERS</div>
+                    <div class="entity-desc">Attack unexpectedly. Hit to scare them</div>
+                </div>
+
+                <!-- ===== МЕСТО №7: EYEFESTATION ===== -->
+                <div class="entity-card">
+                    <div class="entity-icon">
+                        <!-- >>>>>>> ВСТАВЬТЕ КАРТИНКУ EYEFESTATION СЮДА <<<<<<< -->
+                        <!-- Пример: <img src="images/eyefestation.png" alt="Eyefestation"> -->
+                        <!-- РАСКОММЕНТИРУЙТЕ СТРОКУ НИЖЕ И ВСТАВЬТЕ СВОЙ ПУТЬ -->
+                        <!-- <img src="images/eyefestation.png" alt="Eyefestation"> -->
+                    </div>
+                    <div class="entity-name">EYEFESTATION</div>
+                    <div class="entity-desc">Don't look at him</div>
+                </div>
+
+                <!-- ===== МЕСТО №8: CROOKED ===== -->
+                <div class="entity-card">
+                    <div class="entity-icon">
+                        <!-- >>>>>>> ВСТАВЬТЕ КАРТИНКУ CROOKED СЮДА <<<<<<< -->
+                        <!-- Пример: <img src="images/crooked.png" alt="Crooked"> -->
+                        <!-- РАСКОММЕНТИРУЙТЕ СТРОКУ НИЖЕ И ВСТАВЬТЕ СВОЙ ПУТЬ -->
+                        <!-- <img src="images/crooked.png" alt="Crooked"> -->
+                    </div>
+                    <div class="entity-name">CROOKED</div>
+                    <div class="entity-desc">Moves only when not watched</div>
+                </div>
+
+                <!-- ===== МЕСТО №9: CANDLEBEARER ===== -->
+                <div class="entity-card">
+                    <div class="entity-icon">
+                        <!-- >>>>>>> ВСТАВЬТЕ КАРТИНКУ CANDLEBEARER СЮДА <<<<<<< -->
+                        <!-- Пример: <img src="images/candlebearer.png" alt="Candlebearer"> -->
+                        <!-- РАСКОММЕНТИРУЙТЕ СТРОКУ НИЖЕ И ВСТАВЬТЕ СВОЙ ПУТЬ -->
+                        <!-- <img src="images/candlebearer.png" alt="Candlebearer"> -->
+                    </div>
+                    <div class="entity-name">CANDLEBEARERS</div>
+                    <div class="entity-desc">Move only when not watched</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Credits section -->
+        <div id="credits" class="credits-section">
+            <h2 class="section-title">👥 CREDITS 👥</h2>
+            <div class="credits-grid">
+                <div class="credit-category">
+                    <h4>DESIGNERS</h4>
+                    <div class="credit-names">
+                        <span class="credit-name">@glebsans666</span>
+                        <span class="credit-name">Televizor</span>
+                        <span class="credit-name">@ValeraBro12</span>
+                        <span class="credit-name">@Ramses</span>
+                        <span class="credit-name">@skopets2008</span>
+                        <span class="credit-name">@ktosir21</span>
+                    </div>
+                </div>
+                <div class="credit-category">
+                    <h4>ANIMATORS</h4>
+                    <div class="credit-names">
+                        <span class="credit-name">@lookway_fr</span>
+                        <span class="credit-name">@skopets2008</span>
+                        <span class="credit-name">@glebsans666</span>
+                    </div>
+                </div>
+                <div class="credit-category">
+                    <h4>SCRIPTORS</h4>
+                    <div class="credit-names">
+                        <span class="credit-name">@skopets2008</span>
+                        <span class="credit-name">@Neichty</span>
+                        <span class="credit-name">@аебк</span>
+                        <span class="credit-name">@ghostynsinny0009</span>
+                    </div>
+                </div>
+                <div class="credit-category">
+                    <h4>MODELERS</h4>
+                    <div class="credit-names">
+                        <span class="credit-name">@glebsans666</span>
+                        <span class="credit-name">@Screen</span>
+                        <span class="credit-name">@ValeraBro12</span>
+                        <span class="credit-name">@Ramses</span>
+                        <span class="credit-name">Maden321</span>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 30px; text-align: center; color: #a0a0a0; font-size: 12px; border-top: 4px solid #5a5a5a; padding-top: 20px;">
+                Special thanks: @LC Studios, @Rynnn, @ЯНЫЧ, @Neichty, @VIMKAA, @ThisFrog, VestesSummon, @GlitchOfficial
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div style="font-family: 'Press Start 2P', cursive; font-size: 8px;">© 2026 PRESSURE ADD-ON</div>
+                <div class="footer-links">
+                    <a href="#" onclick="alert('Terms of Use - Fan project for Minecraft')">TERMS</a>
+                    <a href="#" onclick="alert('Privacy Policy - We don\'t collect any data')">PRIVACY</a>
+                    <a href="#" onclick="alert('This site uses cookies for better experience')">COOKIES</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function downloadAddon() {
+            window.open('https://www.curseforge.com/minecraft-bedrock/addons/roblox-pressure-add-on-update-section-2-0', '_blank');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function updateDownloadCount(count) {
+            document.getElementById('downloadCount').innerHTML = count + ' <span>↓</span>';
+        }
+    </script>
+</body>
+</html>
